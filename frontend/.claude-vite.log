@@ -1,0 +1,47 @@
+
+> henvora-frontend@0.1.0 dev
+> vite
+
+
+  [32m[1mVITE[22m v6.4.3[39m  [2mready in [0m[1m232[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m10:52:29 am[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "../services/api" from "src/features/auth/auth-context.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36m/Users/dairel/henvora/frontend/src/features/auth/auth-context.jsx[39m:2:16
+[33m  17 |  var _s = $RefreshSig$(), _s2 = $RefreshSig$();
+  18 |  import React, { createContext, useContext, useState, useEffect } from "react";
+  19 |  import api from "../services/api";
+     |                   ^
+  20 |  const AuthContext = createContext(null);
+  21 |  export function AuthProvider({ children }) {[39m
+[2m10:52:29 am[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "../services/api" from "src/features/auth/auth-context.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36m/Users/dairel/henvora/frontend/src/features/auth/auth-context.jsx[39m:2:16
+[33m  17 |  var _s = $RefreshSig$(), _s2 = $RefreshSig$();
+  18 |  import React, { createContext, useContext, useState, useEffect } from "react";
+  19 |  import api from "../services/api";
+     |                   ^
+  20 |  const AuthContext = createContext(null);
+  21 |  export function AuthProvider({ children }) {[39m
+[2m10:53:20 am[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "../services/api" from "src/features/auth/auth-context.jsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36m/Users/dairel/henvora/frontend/src/features/auth/auth-context.jsx[39m:2:16
+[33m  17 |  var _s = $RefreshSig$(), _s2 = $RefreshSig$();
+  18 |  import React, { createContext, useContext, useState, useEffect } from "react";
+  19 |  import api from "../services/api";
+     |                   ^
+  20 |  const AuthContext = createContext(null);
+  21 |  export function AuthProvider({ children }) {[39m
+      at TransformPluginContext._formatLog (file:///Users/dairel/henvora/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+      at TransformPluginContext.error (file:///Users/dairel/henvora/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+      at normalizeUrl (file:///Users/dairel/henvora/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///Users/dairel/henvora/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+      at async Promise.all (index 4)
+      at async TransformPluginContext.transform (file:///Users/dairel/henvora/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+      at async EnvironmentPluginContainer.transform (file:///Users/dairel/henvora/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+      at async loadAndTransform (file:///Users/dairel/henvora/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+      at async viteTransformMiddleware (file:///Users/dairel/henvora/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+[2m10:54:17 am[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app.jsx, /src/index.css, /src/pages/LoginPage.jsx[22m
