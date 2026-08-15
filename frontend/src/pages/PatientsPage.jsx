@@ -11,15 +11,43 @@ import { CardHeader, CardTitle, CardContent } from '../components/ui/Card'
 import RoleGuard from '../components/guards/RoleGuard'
 
 export default function PatientsPage() {
+  const [showModal, setShowModal] = React.useState(false)
+
   return (
-    <div className="space-y-4">
+    <div className="relative space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-semibold">Patients</h2>
-        <RoleGuard fallback={null}>
-          <CreatePatientButton />
-        </RoleGuard>
+        <div className="flex items-center gap-3">
+          <h2 className="text-2xl font-semibold">Patients</h2>
+        </div>
+        <div className="flex items-center gap-3">
+          <RoleGuard allowedRoles={["admin","receptionist","doctor","nurse"]} fallback={null}>
+            <button
+              onClick={() => setShowModal(true)}
+              title="Add patient"
+              className="rounded-xl bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700"
+            >
+              Add Patient
+            </button>
+          </RoleGuard>
+        </div>
       </div>
+
       <PatientTable />
+
+      {showModal && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-24">
+          <div className="absolute inset-0 bg-black/40" onClick={() => setShowModal(false)} />
+          <div className="z-10 w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold">New Patient</h3>
+              <button onClick={() => setShowModal(false)} className="text-sm text-slate-500 hover:text-slate-700">Close</button>
+            </div>
+            <div className="mt-4">
+              <CreatePatientButton />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -28,17 +56,18 @@ function CreatePatientButton() {
   const { success, error } = useToast()
   const {
     register,
+    handleSubmit,
     reset,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(patientSchema),
-    defaultValues: { first_name: '', last_name: '', phone: '', email: '', gender: '', address: '' },
+    defaultValues: { first_name: '', last_name: '', dob: '', phone: '', email: '', gender: '', address: '', emergency_contact: '', insurance_id: '' },
   })
 
   const onSubmit = async (values) => {
     try {
       await api.post('/patients', values)
-      reset({ first_name: '', last_name: '', phone: '', email: '', gender: '', address: '' })
+      reset()
       success('Patient created')
       window.dispatchEvent(new Event('patients:refresh'))
     } catch (err) {
@@ -52,12 +81,17 @@ function CreatePatientButton() {
         <CardTitle>New Patient</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={onSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <Input label="First name" required error={errors.first_name?.message} {...register('first_name')} />
             <Input label="Last name" required error={errors.last_name?.message} {...register('last_name')} />
+            <Input label="DOB" type="date" error={errors.dob?.message} {...register('dob')} />
+            <Input label="Gender" error={errors.gender?.message} {...register('gender')} />
             <Input label="Phone" error={errors.phone?.message} {...register('phone')} />
             <Input label="Email" type="email" error={errors.email?.message} {...register('email')} />
+            <Input label="Emergency contact" error={errors.emergency_contact?.message} {...register('emergency_contact')} />
+            <Input label="Insurance ID" error={errors.insurance_id?.message} {...register('insurance_id')} />
+            <Input label="Address" error={errors.address?.message} {...register('address')} className="md:col-span-2" />
           </div>
           <div className="flex gap-2">
             <Button type="submit" loading={isSubmitting}>Save Patient</Button>
