@@ -1,0 +1,4 @@
+Alembic migration root for Henvora.
+- Initialize: alembic revision --autogenerate -m "init"
+- Upgrade: alembic upgrade head
+- Downgrade: alembic downgrade -1
